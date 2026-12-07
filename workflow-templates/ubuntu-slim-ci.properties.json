@@ -1,0 +1,5 @@
+{
+  "name": "Ubuntu Slim CI",
+  "description": "Default lightweight Linux CI starter. Configure project checks; jobs have a 15-minute limit. Use documented exceptions for Docker services and longer jobs.",
+  "categories": ["Continuous integration"]
+}

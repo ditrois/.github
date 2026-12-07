@@ -47,3 +47,24 @@ PR volume, and do not restore minutes already spent.
 
 This CI work changes no production settings, tokens, leave data, security
 settings or deployment behavior.
+
+## Default GitHub Actions runner
+
+Use `runs-on: ubuntu-slim` for new compatible Linux jobs and set an explicit
+`timeout-minutes` of 15 or less. Install language runtimes explicitly instead of
+relying on the larger Ubuntu VM image. Slim provides one CPU and 5 GB RAM in an
+unprivileged container; its hard job limit is 15 minutes.
+
+Keep an appropriate full VM or explicitly selected local runner for jobs requiring
+Docker services, privileged operations, or execution beyond the slim time limit.
+Record the concrete reason beside an exception. Preserve existing tests, required
+CI gates, scoped runner guards and production deployment protections.
+
+The **Ubuntu Slim CI** starter in `workflow-templates/` is the organization default
+for creating a workflow. Replace its deliberately failing placeholder with the
+repository's real checks. GitHub has no organization-wide `runs-on` override;
+each workflow job must declare its runner. Existing repositories with no workflow
+are not given an empty CI pipeline.
+
+References: [runner capabilities and limits](https://docs.github.com/en/actions/reference/runners/github-hosted-runners#single-cpu-runners)
+and [organization workflow templates](https://docs.github.com/en/actions/how-tos/sharing-automations/creating-workflow-templates-for-your-organization).
